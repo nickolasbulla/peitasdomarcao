@@ -51,10 +51,6 @@ function buildColumn(col) {
     div.id = `col-${col.id}`;
     div.dataset.colId = col.id;
 
-    const lucroCol = col.cards.reduce((s, c) =>
-        s + parseFloat(c.valor||0) - parseFloat(c.custo||0) - parseFloat(c.comissao||0), 0);
-    const temFinCol = col.cards.some(c => c.valor || c.custo || c.comissao);
-
     div.innerHTML = `
         <div class="col-header">
             <div class="col-title-wrap">
@@ -66,9 +62,6 @@ function buildColumn(col) {
                 <button class="btn-icon" title="Excluir coluna" onclick="confirmDeleteColuna(${col.id}, '${esc(col.nome)}')">🗑️</button>
             </div>
         </div>
-        ${temFinCol ? `<div class="col-lucro ${lucroCol >= 0 ? 'positivo' : 'negativo'}">
-            Lucro: <strong>${brl(lucroCol)}</strong>
-        </div>` : ''}
         <div class="cards" id="cards-${col.id}" data-col-id="${col.id}"></div>
         <button class="btn-add-card" onclick="openAddCard(${col.id})">+ Adicionar card</button>
     `;
@@ -368,17 +361,21 @@ function camposFinanceiros(c = {}) {
                 <label>Pagou (R$)</label>
                 <input type="number" id="c-valor" value="${c.valor || ''}" placeholder="0,00" min="0" step="0.01">
             </div>
-            <div class="form-group">
-                <label>Custo (R$)</label>
-                <input type="number" id="c-custo" value="${c.custo || ''}" placeholder="0,00" min="0" step="0.01">
-            </div>
+        </div>
+        <div class="form-row2">
             <div class="form-group">
                 <label>Valor comissão (R$)</label>
                 <input type="number" id="c-valor-comissao" value="${c.valor_comissao || ''}" placeholder="0,00" min="0" step="0.01">
             </div>
             <div class="form-group">
-                <label>Valor pago comissão (R$)</label>
+                <label>Comissão pago (R$)</label>
                 <input type="number" id="c-comissao" value="${c.comissao || ''}" placeholder="0,00" min="0" step="0.01">
+            </div>
+        </div>
+        <div class="form-row2">
+            <div class="form-group">
+                <label>Custo (R$)</label>
+                <input type="number" id="c-custo" value="${c.custo || ''}" placeholder="0,00" min="0" step="0.01">
             </div>
         </div>
         <div class="lucro-preview">

@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mkdir -p /opt/lampp/htdocs/keepalive)"
+    ],
+    "additionalDirectories": [
+      "/opt/lampp/htdocs"
+    ]
+  }
+}
